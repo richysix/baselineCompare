@@ -1,0 +1,24 @@
+Package: baselineCompare
+Title: Shiny app for analysing RNA-seq from developmentally delayed mouse
+    embryos
+Version: 0.0.0.9000
+Authors@R: 
+    person("Richard", "White", , "rich.white@cantab.net", role = c("aut", "cre"))
+Description: Baseline CompaRe is an R Shiny app designed to help with the
+    analysis of E8.5-10.5 mouse trancriptomics data, particularly in cases
+    where the embryos of interest are developmentally delayed. We have
+    produced RNA-seq data for wild-type embryos for stages from 4 to 36
+    somites to form a baseline for comparison to experimental samples.
+    This allows us to prioritise genes that are more likely to be
+    differentially expressed due to the condition of interest, rather than
+    due to developmental delay (see Collins et al. (2019, DOI -
+    10.1038/s41467-019-10642-x)
+License: GPL (>= 3)
+Imports: 
+    DESeq2,
+    scales,
+    shiny,
+    ShinyBS
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2

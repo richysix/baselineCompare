@@ -1,22 +1,3 @@
-library(shiny)
-library(shinyjs)
-library(shinyBS)
-library(DT)
-library(SummarizedExperiment)
-library(DESeq2)
-library(ggplot2)
-library(scales)
-library(shinyMisc)
-library(biovisr)
-library(reshape2)
-library(svglite)
-
-# source functions
-source(file.path('R', 'load_data.R'))
-source(file.path('R', 'deseq_functions.R'))
-source(file.path('R', 'helper_functions.R'))
-source(file.path('R', 'shiny_helpers.R'))
-
 # set option to make datatables render NA values as a string
 options(htmlwidgets.TOJSON_ARGS = list(na = 'string'),
         shiny.maxRequestSize = 500 * 1024 ^ 2)
@@ -26,7 +7,7 @@ allowed_conditions <- c('hom', 'het', 'wt', 'mut', 'sib')
 allowed_sexes <- c('F', 'M')
 
 # Server logic
-server <- function(input, output, session) {
+app_server <- function(input, output, session) {
 ################################################################################
   ## FILE INPUT TAB
   
