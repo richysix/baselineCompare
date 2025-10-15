@@ -78,8 +78,8 @@ app_ui <- function() {
                      fluidRow(
                        h3('Progress'),
                        tags$div(class = "well",
-                                bsAlert("progress"),
-                                bsAlert("deseq_progress_1"),
+                                uiOutput("progress"),
+                                uiOutput("deseq_progress_1"),
                                 div(id = "deseq_output", class = "hidden",
                                     h6('DESeq2 output'),
                                     pre(id = "deseq_console_ouput")
@@ -91,11 +91,11 @@ app_ui <- function() {
                      ),
                      fluidRow(
                        div(id = 'input_files_info',
-                           bsAlert("invalid_col_alert"),
-                           bsAlert("blacklist_alert"),
-                           bsAlert("input_file_alert_baseline"),
-                           bsAlert("input_file_alert_expt"),
-                           bsAlert("input_file_alert_stages")
+                           uiOutput("invalid_col_alert"),
+                           uiOutput("blacklist_alert"),
+                           uiOutput("input_file_alert_baseline"),
+                           uiOutput("input_file_alert_expt"),
+                           uiOutput("input_file_alert_stages")
                        )
                      )
                    )
@@ -190,7 +190,7 @@ app_ui <- function() {
       ),
       tabPanel("Results",
                fluidPage(
-                 fluidRow(bsAlert("deseq_progress_2")),
+                 fluidRow(uiOutput("deseq_progress_2")),
                  fluidRow(
                    column(width = 3,
                           actionButton('mutant_response', 'Mutant Response', 
@@ -220,7 +220,7 @@ app_ui <- function() {
                )
       ),
       tabPanel("Count Plot", value = 'count_plot_panel',
-               bsAlert("count_plot_alert"),
+               uiOutput("count_plot_alert"),
                sidebarLayout(
                  position = 'right',
                  sidebarPanel(

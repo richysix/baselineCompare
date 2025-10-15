@@ -75,15 +75,18 @@ app_server <- function(input, output, session) {
               print(conditionMessage(w))
               msg_content <- conditionMessage(w)
               warning_components <- unlist( strsplit(msg_content, ": ") )
-              alert_title <- warning_components[1]
-              alert_anchor <- 'blacklist_alert'
-              alert_id <- 'blacklist-genes'
-              msg_content <- paste0(warning_components[2],
-                                    '<br>Click the button below to download ',
-                                    'a list of the missing gene ids.<br>')
-              createAlert(session, anchorId = alert_anchor, 
-                          alertId = alert_id, title = alert_title, 
-                          content = msg_content, style = 'warning')
+              output$blacklist_alert <- renderUI(
+                shinyWidgets::alert(
+                  id = "blacklist_alert",
+                  tags$h4(warning_components[1]),
+                  warning_components[2],
+                  tags$br(),
+                  paste("Click the button below to download",
+                        "a list of the missing gene ids"),
+                  status = "warning",
+                  dismissible = TRUE
+                )
+              )
               alert_div <- '#blacklist-genes'
               button_name <- paste0('blacklist-genes-list',
                                     as.character(as.hexmode(sample(1:16777215, 1))))
@@ -127,14 +130,35 @@ app_server <- function(input, output, session) {
   ctrlCondition <- reactiveVal(value = 'sib')
   
   # create initial alerts
-  createAlert(session, anchorId = 'progress', alertId = 'progress_0',
-              content = 'Waiting for data upload...', dismiss = FALSE)
-  createAlert(session, anchorId = 'count_plot_alert', alertId = 'count_plot_instructions',
-              title = 'Instructions', style = 'info',
-              content = 'Click on a row in the Results table to see a plot of the normalised counts for each sample')
-  createAlert(session, anchorId = 'deseq_progress_2', alertId = 'deseq_not_started',
-              title = 'DESeq2 Analysis', style = 'info',
-              content = 'DESeq2 is not running yet. Check the "Files" tab.')
+  output$progress <- renderUI(
+    shinyWidgets::alert(
+      id = "progress_alert",
+      "Waiting for data upload...",
+      status = "info",
+      dismissible = FALSE
+    )
+  )
+  
+  output$count_plot_alert <- renderUI(
+    shinyWidgets::alert(
+      id = "count_plot_alert",
+      tags$h4("Instructions"),
+      paste("Click on a row in the Results table to see a plot of the",
+            "normalised counts for each sample"),
+      status = "info",
+      dismissible = FALSE
+    )
+  )
+  
+  output$deseq_progress_2 <- renderUI(
+    shinyWidgets::alert(
+      id = "deseq_progress_2_alert",
+      tags$h4("DESeq2 Analysis"),
+      'DESeq2 is not running yet. Check the "Files" tab.',
+      status = "info",
+      dismissible = FALSE
+    )
+  )
   
   # load previous analysis
   saved_analysis <- reactive({
