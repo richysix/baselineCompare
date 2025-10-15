@@ -1,5 +1,3 @@
-library('DESeq2')
-
 #' Create a DESeq2 DataSet from the supplied data
 #'
 #' \code{create_new_DESeq2DataSet}
